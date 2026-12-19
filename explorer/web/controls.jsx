@@ -1,0 +1,4 @@
+import React from 'react';
+const icons={translate:'M3 7h17l-4-4m5 14H4l4 4',catalog:'M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',add:'M5 12h14M12 5v14',close:'M6 6l12 12M6 18L18 6',save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',open:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',copy:'M9 9h11v12H9zM15 6V3H4v12h2',jump:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',tree:'M5 3v16h6M5 9h6m3-3h6v6h-6zm0 10h6v6h-6z',draw:'M2 19l6-11 4 6 4-10 6 15z',undo:'M9 5L3 11l6 6M3 11h11c5 0 7 3 7 8',help:'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0'};
+export function Icon({i,size=17}){return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[i]}/></svg>}
+export function Btn({i,label,children,...p}){return <button aria-label={label} title={label} {...p}><Icon i={i}/>{children}</button>}

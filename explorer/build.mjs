@@ -1,0 +1,14 @@
+import {build} from 'esbuild';
+import {writeFileSync,readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('.',import.meta.url));
+const {outputFiles,metafile}=await build({absWorkingDir:root,entryPoints:['web/App.jsx'],bundle:true,write:false,minify:true,legalComments:'inline',metafile:true});
+const forbidden=Object.keys(metafile.inputs).filter(path=>path.startsWith('../v3/')||path.startsWith('../ui/'));
+if(forbidden.length)throw Error('Unexpected prototype dependency: '+forbidden.join(','));
+const js=outputFiles[0].text.replaceAll('</script','<\\/script');
+const css=['style','workspace'].map(k=>readFileSync(new URL('web/'+k+'.css',import.meta.url),'utf8')).join('\n');
+const icon=readFileSync(new URL('web/favicon.svg',import.meta.url)).toString('base64');
+const favicon=`<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,${icon}">`;
+const html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+favicon+'<title>序数探索器 · V3 Alpha 1</title><style>'+css+'</style><body><div id="app"></div><script>'+js+'</script></body></html>';
+writeFileSync(new URL('index.html',import.meta.url),html);
+console.log('Built explorer/index.html:',Buffer.byteLength(html),'bytes');
